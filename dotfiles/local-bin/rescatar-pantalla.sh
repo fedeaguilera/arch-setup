@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run from a text console (Ctrl+Alt+F3) when the screen stays black after waking up.
 # 1) Saves Hyprland's log and state (they live in /run and are lost on reboot).
-# 2) Turns the screen off and on again and returns to the Hyprland session.
+# 2) Goes back to the Hyprland session and turns the screen off and on again.
 
 dir=~/logs/pantalla-negra-$(date +%F_%H%M%S)
 mkdir -p "$dir"
@@ -19,15 +19,11 @@ echo "Logs guardados en $dir"
 
 [ "$1" = "--solo-logs" ] && exit 0
 
-echo "Apagando y prendiendo la pantalla..."
-hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })'
-sleep 1
-hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })'
-
-# Back to the graphical session (the VT switch forces a fresh modeset)
+# The screen can only be turned on while the Hyprland session is in front,
+# so switch back to it first; despertar-pantalla.sh waits for it to be active.
 session=$(loginctl list-sessions --no-legend | awk -v u="$USER" '$3==u && $4=="seat0"{print $1}' | while read -r s; do
     [ "$(loginctl show-session "$s" -p Type --value)" = wayland ] && echo "$s"
 done | head -1)
 echo "Volviendo a Hyprland (sesión $session)..."
-sleep 1
 loginctl activate "$session"
+~/.local/bin/despertar-pantalla.sh

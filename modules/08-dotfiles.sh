@@ -8,7 +8,7 @@ if is_done "08-dotfiles"; then log "08-dotfiles: ya hecho, salteo"; exit 0; fi
 
 mkdir -p ~/.config ~/.local/bin
 
-for d in hypr waybar kitty rofi swaync mpv; do
+for d in hypr waybar kitty rofi swaync mpv xfce4; do
     log "Copiando dotfiles/$d -> ~/.config/$d"
     mkdir -p ~/.config/"$d"
     cp -rf "$REPO_DIR/dotfiles/$d/." ~/.config/"$d"/

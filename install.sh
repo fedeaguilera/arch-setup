@@ -30,6 +30,7 @@ MODULES=(
     10-hibernate
     11-neovim
     12-thunderbird
+    13-forticlient
 )
 
 ONLY=""
@@ -105,10 +106,8 @@ cat <<'EOF'
     y mirar journalctl -b -1 -p err si algo se ve raro al volver.
   - ProtonUp-Qt: instalar GE-Proton a mano (Steam → Configuracion
     → Compatibilidad).
-  - Restaurar ~/vpn/ (certificados, .ovpn) — a proposito NO viaja
-    en este repo, revisa el .gitignore. Despues de importar la VPN
-    en NetworkManager, aplicar el split tunnel de ~/vpn/NOTAS-split-tunnel.md
-    (si no, NM manda todo internet por la VPN y se corta la conexion).
+  - VPN del trabajo: registrar FortiClient en el EMS de IT
+    (ver ~/notas-forticlient.md). El perfil de la VPN baja solo.
   - Revisar fuentes/lenguaje de teclado si difieren del layout
     usado durante el desarrollo de este repo.
   - Ver notas-gaming.md (en este repo) para las opciones de

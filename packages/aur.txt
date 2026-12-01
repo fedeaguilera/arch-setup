@@ -18,3 +18,4 @@ protonup-qt
 onlyoffice-bin
 spotify
 python-recurring-ical-events   # almanaque.py: expande eventos repetitivos
+anydesk-bin            # soporte remoto de IT (usar desde la sesion XFCE)

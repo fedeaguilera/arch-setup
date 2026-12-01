@@ -225,5 +225,5 @@ cd ~/arch-setup
 Te va a pedir confirmación antes de cada módulo (`--yes` si preferís que no
 pregunte nada y volver más tarde). `./install.sh --list` te muestra qué
 quedó pendiente si lo cortás a mitad de camino. Al final imprime un
-checklist de lo que sigue siendo manual (Proton-GE, restaurar `~/vpn/`,
+checklist de lo que sigue siendo manual (Proton-GE, instalar FortiClient,
 probar suspend/hibernate).

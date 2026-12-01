@@ -131,8 +131,6 @@ loupe                  # visor de imagenes (abre HEIC del iPhone via libheif)
 nautilus
 network-manager-applet
 networkmanager
-networkmanager-openvpn
-openvpn
 power-profiles-daemon
 remmina
 rtkit
@@ -140,3 +138,15 @@ thunderbird
 usbmuxd                # comunicacion USB con el iPhone
 wireless_tools
 wpa_supplicant
+gnome-keyring          # llavero: sin esto FortiClient no muestra el login de la VPN
+# Sesion X11 (XFCE) solo para que IT de soporte remoto con AnyDesk:
+# en Hyprland (Wayland) AnyDesk no puede controlar la pantalla.
+xorg-server
+xorg-xinit
+xfce4-session
+xfwm4
+xfce4-panel
+xfdesktop
+xfce4-settings
+xfce4-terminal
+thunar

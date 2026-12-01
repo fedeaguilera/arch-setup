@@ -126,9 +126,10 @@ alcanza para que el módulo correspondiente la instale.
   si algo sale mal).
 - Probar `systemctl suspend` / `hibernate` / `suspend-then-hibernate`.
 - Proton-GE vía ProtonUp-Qt (Steam → Configuración → Compatibilidad).
-- Restaurar `~/vpn/` — a propósito no viaja en este repo (ver `.gitignore`).
-  Después de importar la VPN, aplicar el split tunnel de `~/vpn/NOTAS-split-tunnel.md`
-  (si no, NetworkManager manda todo internet por la VPN y se corta la conexión).
+- VPN del trabajo: `13-forticlient` instala FortiClient ZTNA 7.4 (PKGBUILD propio en
+  `pkgbuilds/forticlient-7.4`, no la 8.0 de AUR) y `gnome-keyring`. Falta a mano
+  registrarlo en el EMS de IT: ver `notas-forticlient.md`. La vieja OpenVPN se dio de
+  baja (2026-12).
 - `notas-gaming.md` para las opciones de lanzamiento por juego/launcher.
 - `notas-almanaque.md` para conectar tu Google Calendar al popup del reloj.
 - `notas-neovim.md` para arrancar con LazyVim viniendo de VS Code.

@@ -89,6 +89,14 @@ hl.config({
 hl.window_rule({ match = { class = "^(kitty)$" }, opacity = "0.85 0.85" })
 hl.window_rule({ match = { class = [[^(org\.mozilla\.Thunderbird)$]] }, workspace = "4 silent" })
 
+-- FortiClient: la ventanita de usuario/contrasena de la VPN quedaba detras de la principal
+-- (FortiClient re-enfoca su ventana principal al abrirla). Todo lo que no sea la ventana
+-- principal se abre flotando, centrado, fijado encima y con el foco.
+hl.window_rule({
+    match = { class = "^(FortiClient)$", title = "negative:^(FortiClient -- .*)$" },
+    float = true, center = true, pin = true, stay_focused = true,
+})
+
 -- Almanaque (popup del reloj de waybar): blur solo detras de la tarjeta.
 hl.layer_rule({ match = { namespace = "^(almanaque)$" }, blur = true, ignore_alpha = 0.3 })
 

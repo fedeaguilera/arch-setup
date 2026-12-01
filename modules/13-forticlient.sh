@@ -24,6 +24,17 @@ cp "$REPO_DIR/pkgbuilds/forticlient-7.4/PKGBUILD" "$build_dir/"
 sudo pacman -U --noconfirm "$build_dir"/forticlient-*.pkg.tar.zst
 rm -rf "$build_dir"
 
+# AUR tiene otro paquete llamado `forticlient` (8.0): sin esto, `paru -Syu`
+# ofreceria "actualizar" a la 8.0. El salto 7.4 -> 8.0 se hace a proposito.
+if ! grep -qE '^IgnorePkg\s*=.*\bforticlient\b' /etc/pacman.conf; then
+    log "Fijando forticlient en 7.4 (IgnorePkg en /etc/pacman.conf)"
+    if grep -qE '^IgnorePkg\s*=' /etc/pacman.conf; then
+        sudo sed -i -E 's/^(IgnorePkg\s*=.*)$/\1 forticlient/' /etc/pacman.conf
+    else
+        sudo sed -i -E 's/^#IgnorePkg\s*=.*$/IgnorePkg   = forticlient/' /etc/pacman.conf
+    fi
+fi
+
 log "Habilitando forticlient.service"
 sudo systemctl enable --now forticlient.service
 

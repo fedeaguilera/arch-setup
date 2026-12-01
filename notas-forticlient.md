@@ -41,6 +41,15 @@ inválido. Registrarse de nuevo es más rápido y es lo que IT espera.
   mensaje engañoso, aparece cuando `forticlient.service` no está corriendo.
   Arrancalo con `sudo systemctl start forticlient`.
 
+## Actualizaciones
+
+El módulo agrega `IgnorePkg = forticlient` en `/etc/pacman.conf`, porque en
+AUR hay otro paquete `forticlient` con la 8.0 y `paru -Syu` lo ofrecería.
+Actualizar no borra el registro en el EMS (vive en `/opt/forticlient/data` y
+`ems_*.crt`, que no son del paquete), pero el salto 7.4 → 8.0 migra la
+configuración interna. Para hacerlo a propósito: sacar `forticlient` de
+`IgnorePkg` y correr `paru -S forticlient`.
+
 ## Uso diario
 
 - Conectar y desconectar desde la ventana de FortiClient o el ícono de la bandeja.

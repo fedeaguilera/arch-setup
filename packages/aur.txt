@@ -13,6 +13,7 @@ sddm-astronaut-theme
 # --- gaming ---
 heroic-games-launcher-bin
 protonup-qt
+xpadneo-dkms           # joystick Xbox por Bluetooth (vibracion + mapeo); DKMS para linux y linux-lts
 
 # --- apps ---
 onlyoffice-bin

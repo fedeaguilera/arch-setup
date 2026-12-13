@@ -100,3 +100,62 @@ gamemoded -s
 cliente activo. Si devuelve vacío, revisá que estés en el grupo `gamemode`
 (`groups` tiene que incluirlo) y que hayas reiniciado sesión después de
 correr el script de instalación.
+
+### Verificar un juego que ya está corriendo
+
+```bash
+# ¿Usa la NVIDIA? (tiene que aparecer el .exe del juego)
+nvidia-smi --query-compute-apps=pid,name,used_memory --format=csv
+
+# Si arrancó sin gamemode, activarlo sin reiniciar el juego:
+gamemoded -r<PID>     # ej: gamemoded -r252105
+```
+
+Si `nvidia-smi` dice *"Driver/library version mismatch"*, se actualizó el
+driver de NVIDIA y falta reiniciar: hasta entonces los juegos caen a la iGPU.
+
+Juegos con Proton/DXVK (DX11/DX12 → Vulkan) eligen la RTX 3050 solos aunque
+no tengan `prime-run`; `prime-run` sigue haciendo falta para OpenGL.
+
+## Path of Exile 2 (Steam, appid 2694490)
+
+- **Pesa mucho:** ~145 GB de descarga y ~154 GB instalado; Steam reserva
+  ~130 GB de una. El disco de Linux es una sola partición btrfs de 261 GB,
+  así que con PoE2 instalado no entran Elden Ring ni Diablo IV al mismo tiempo.
+- Si Steam dice *"Not enough disk space"* habiendo espacio, mirá
+  `~/.local/share/Steam/logs/content_log.txt`: si hay *"manifest mismatch"*,
+  una descarga a medias quedó inválida tras un update del juego. Borrar
+  `~/.local/share/Steam/steamapps/downloading/2694490` (y los
+  `state_2694490_*.patch`) y reanudar.
+- Opciones de lanzamiento: `gamemoderun %command%`. El script
+  `~/.local/bin/poe2-launch-options.sh` las escribe en `localconfig.vdf`
+  (espera a que Steam se cierre, porque Steam pisa ese archivo al salir, y
+  deja un `.bak` con fecha).
+- Liberar espacio: `~/.local/bin/limpiar-cache-pacman.sh` (paccache; la caché
+  de pacman llegó a 23 GB → 3 GB).
+
+## Joystick Xbox (Series X|S) por Bluetooth
+
+Driver: **xpadneo-dkms** (AUR, en `packages/aur.txt`). Compila con DKMS para
+los dos kernels (necesita `linux-headers` y `linux-lts-headers`).
+
+Emparejar: mantener el botón chico de emparejar (arriba, al lado del USB)
+hasta que el logo parpadee rápido, y:
+
+```bash
+bluetoothctl scan on      # esperar "Xbox Wireless Controller"
+bluetoothctl pair <MAC>; bluetoothctl trust <MAC>; bluetoothctl connect <MAC>
+```
+
+**Ojo:** la primera conexión puede quedar con IDs `0005:0000:0000` y tomarlo
+`hid-generic` (sin vibración, mapeo raro). Desconectar y reconectar lo arregla:
+
+```bash
+bluetoothctl disconnect <MAC>; bluetoothctl connect <MAC>
+# chequear que lo maneje xpadneo:
+for d in /sys/bus/hid/devices/*; do grep -qi xbox $d/uevent && basename $(readlink -f $d/driver); done
+```
+
+Después se reconecta solo con el botón de Xbox. En juegos con soporte nativo
+de joystick (PoE2), si los controles se duplican: Steam → Propiedades del
+juego → Controlador → "Desactivar Steam Input".

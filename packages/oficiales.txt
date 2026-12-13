@@ -27,6 +27,7 @@ mkinitcpio
 nano
 openssh
 os-prober
+pacman-contrib         # paccache (limpiar-cache-pacman.sh)
 plymouth
 reflector
 snap-pac
